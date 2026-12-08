@@ -60,13 +60,13 @@ def build(c):
     L.append(
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" '
         f'viewBox="0 0 {w} {h}" role="img" aria-label="A zsh terminal session. '
-        'whoami: Nima Naghibi, backend and infrastructure engineer at Hatchup. '
+        'whoami: Nima Naghibi, software and DevOps engineer at Hatchup Capital. '
         'cat about.txt: I build the layer underneath - APIs, the servers behind them, '
         'and the automation that puts them there. When I want to understand something, '
-        'I write it from scratch. ls langs/: bash, c, go, java, python, typescript. '
-        'ls stack/: ansible, docker, docker-swarm, grafana, kafka, linux, portainer, '
-        'postgresql, prometheus, redis. cat .focus: distributed systems, networking, '
-        'operating systems, system design, security. systemctl status curiosity: '
+        'I write it from scratch. ls langs/: bash, c, go, python, typescript. '
+        'ls stack/: ansible, django, docker-swarm, github-actions, grafana, '
+        'postgresql, prometheus, react, redis, traefik. cat .focus: distributed systems, '
+        'infrastructure automation, networking, security. systemctl status curiosity: '
         'curiosity.service, active (running). uptime: Iran, always curious.">'
     )
     L.append(f'  <defs><clipPath id="typing"><rect x="{XCMD}" y="838" width="0" height="28">')
@@ -86,7 +86,7 @@ def build(c):
 
     L.append(prompt(100, "whoami", c))
     L.append(f'    <text x="{X0}" y="138" font-size="24" font-weight="600" fill="{c["name"]}">Nima Naghibi</text>')
-    L.append(f'    <text x="{X0}" y="171" font-size="18" fill="{c["muted"]}">Backend &amp; infrastructure engineer @ Hatchup</text>')
+    L.append(f'    <text x="{X0}" y="171" font-size="18" fill="{c["muted"]}">Software &amp; DevOps engineer @ Hatchup Capital</text>')
     L.append("")
 
     L.append(prompt(222, "cat about.txt", c))
@@ -95,16 +95,16 @@ def build(c):
     L.append("")
 
     L.append(prompt(339, "ls langs/", c))
-    L.append(cols(372, ["bash/", "c/", "go/", "java/", "python/", "typescript/"], 156, c))
+    L.append(cols(372, ["bash/", "c/", "go/", "python/", "typescript/"], 156, c))
     L.append("")
 
     L.append(prompt(423, "ls stack/", c))
-    L.append(cols(456, ["ansible/", "docker/", "docker-swarm/", "grafana/", "kafka/"], 180, c))
-    L.append(cols(489, ["linux/", "portainer/", "postgresql/", "prometheus/", "redis/"], 180, c))
+    L.append(cols(456, ["ansible/", "django/", "docker-swarm/", "github-actions/", "grafana/"], 212, c))
+    L.append(cols(489, ["postgresql/", "prometheus/", "react/", "redis/", "traefik/"], 212, c))
     L.append("")
 
     L.append(prompt(540, "cat .focus", c))
-    L.append(f'    <text x="{X0}" y="573" fill="{c["muted"]}">distributed systems · networking · operating systems · system design · security</text>')
+    L.append(f'    <text x="{X0}" y="573" fill="{c["muted"]}">distributed systems · infrastructure automation · networking · security</text>')
     L.append("")
 
     L.append(prompt(624, "systemctl status curiosity", c))
@@ -144,8 +144,10 @@ def build(c):
     return "\n".join(L) + "\n"
 
 
-base = "/Users/hatchup/projects/NimaNaghibi143/assets/"
+from pathlib import Path
+
+base = Path(__file__).resolve().parent.parent / "assets"
 for name, colors in (("zsh-dark.svg", DARK), ("zsh-light.svg", LIGHT)):
-    with open(base + name, "w") as f:
+    with open(base / name, "w") as f:
         f.write(build(colors))
     print("wrote", name)
